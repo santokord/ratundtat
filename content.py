@@ -20,6 +20,19 @@ SITE = {
     "years": "über 19 Jahre",
 }
 
+# Öffnungszeiten (laut Google-Unternehmensprofil, Stand 30.11.2026)
+HOURS = [
+    ("Mo–Fr", "09:00–13:00 und 15:00–18:00 Uhr"),
+    ("Samstag", "10:00–13:30 Uhr"),
+    ("Sonntag", "geschlossen"),
+]
+HOURS_LD = [
+    (["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "09:00", "13:00"),
+    (["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "15:00", "18:00"),
+    (["Saturday"], "10:00", "13:30"),
+]
+ANFAHRT = "In der List und der Oststadt kommen wir ohne Anfahrtskosten zu Ihnen. In allen anderen Stadtteilen und im Umland berechnen wir eine Anfahrtspauschale."
+
 NAV = [
     ("/", "Start"),
     ("/leistungen/", "Leistungen"),
@@ -242,6 +255,7 @@ FAQ = [
     ("Wie schnell ist ein Termin möglich?", "In vielen Fällen können wir kurzfristig helfen. Eine in Auftrag gegebene PC-Reparatur ist spätestens am folgenden Werktag abgeschlossen."),
     ("Kommen Sie auch vor Ort?", "Ja, wir bieten Vor-Ort-Service im gesamten Stadtgebiet Hannover und Umgebung."),
     ("Ist auch Fernwartung möglich?", "Ja. Viele Probleme lassen sich schnell und kostengünstig per Fernwartung lösen."),
+    ("Kostet die Anfahrt extra?", ANFAHRT),
     ("Helfen Sie auch Unternehmen?", "Ja. Für Schulen, Praxen, Kanzleien und Büros übernehmen wir Beratung zu Hard- und Software, Anschaffung, Installation und laufende Betreuung."),
 ]
 

@@ -315,3 +315,27 @@ a.contact-line:hover { background: var(--bg-alt); color: var(--ink); }
   .header-row { min-height: 70px; }
   .brand .brand-sub { display: none; }
 }
+
+/* Öffnungszeiten */
+.hours { border-collapse: collapse; font-size: .95rem; margin: .35rem 0; }
+.hours th { text-align: left; font-weight: 650; padding: .15rem 1rem .15rem 0; white-space: nowrap; vertical-align: top; color: var(--ink); }
+.hours td { padding: .15rem 0; }
+.hero-card-note { display: flex; gap: .9rem; align-items: flex-start; }
+.hero-card-note > .i { width: 42px; height: 42px; padding: 10px; border-radius: 12px; background: var(--yellow-soft); color: var(--blue-dark); flex: none; }
+.hero-card-note strong { color: var(--ink); }
+.hero-card-note small { display: block; margin-top: .25rem; }
+.contact-hours { align-items: flex-start; }
+.contact-hours .hours { font-weight: 400; }
+.footer-sub { margin-top: 1.5rem; }
+.hours-footer th { color: #e6ebf3; }
+.hours-footer { color: #b9c3d3; }
+/* Fotos */
+.person { margin: 1.25rem 0 0; }
+.person img { width: 100%; height: auto; border-radius: var(--radius); box-shadow: var(--shadow); }
+.person figcaption { margin-top: .6rem; color: var(--muted); font-size: .95rem; }
+.person figcaption strong { color: var(--ink); }
+.about-side .person { margin: 0; }
+.press { margin: 1rem 0 0; }
+.press img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.press figcaption { margin-top: .6rem; color: var(--muted); font-size: .92rem; }
+@media (max-width: 600px) { .hours th { padding-right: .6rem; } }

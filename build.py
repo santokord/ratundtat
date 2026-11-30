@@ -2,7 +2,8 @@
 import hashlib, html, json, os, shutil
 from datetime import date
 from content import (SITE, NAV, SERVICE_BLOCKS, PRICE_GROUPS, SERVICE_PAGES, PROBLEMS, SOLUTION,
-                     WHY, STEPS, FAQ, REVIEWS, REVIEW_TEASERS, FEATURED_BLOCKS)
+                     WHY, STEPS, FAQ, REVIEWS, REVIEW_TEASERS, FEATURED_BLOCKS,
+                     HOURS, HOURS_LD, ANFAHRT)
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "site")
@@ -44,6 +45,11 @@ def icon(name, cls="i"):
     return f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>'
 
 
+def hours_html(cls="hours"):
+    rows = "".join(f"<tr><th scope=row>{e(d)}</th><td>{e(t)}</td></tr>" for d, t in HOURS)
+    return f'<table class="{cls}">{rows}</table>'
+
+
 def stars(n=5):
     return f'<span class="stars" aria-label="{n} von 5 Sternen">{STAR * n}</span>'
 
@@ -60,7 +66,7 @@ def business_ld():
         "description": "Datenrettung, Display-Reparatur, PC- und Laptop-Reparatur, Virenentfernung, Windows-Installation, Drucker-, Glasfaser- und WLAN-Einrichtung in Hannover – vor Ort, in der Werkstatt in der List oder per Fernwartung.",
         "url": S["base_url"] + "/",
         "logo": S["base_url"] + "/assets/logo.jpg",
-        "image": S["base_url"] + "/assets/logo.jpg",
+        "image": [S["base_url"] + "/assets/logo.jpg", S["base_url"] + "/assets/inhaber.jpg"],
         "telephone": S["phone_tel"],
         "email": S["email"],
         "founder": {"@type": "Person", "name": S["owner"]},
@@ -72,6 +78,8 @@ def business_ld():
                        ["Hannover", "Laatzen", "Garbsen", "Langenhagen"]] +
                       [{"@type": "Place", "name": f"Hannover-{n}"} for n in
                        ["List", "Oststadt", "Linden", "Bothfeld", "Misburg", "Vahrenwald", "Mitte"]],
+        "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": d, "opens": o, "closes": c}
+                                      for d, o, c in HOURS_LD],
         "priceRange": "€€",
         "knowsLanguage": ["de", "en"],
         "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": p["h1"],
@@ -176,8 +184,9 @@ def layout(path, title, desc, body, ld=(), css_v=""):
         <li><a href="tel:{S['phone_tel']}">Tel. {S['phone']}</a></li>
         <li><a href="tel:{S['mobile_tel']}">Mobil {S['mobile']}</a></li>
         <li><a href="mailto:{S['email']}">{S['email']}</a></li>
-        <li>Termine nach Vereinbarung</li>
       </ul>
+      <h3 class="footer-sub">Öffnungszeiten</h3>
+      {hours_html("hours hours-footer")}
     </div>
     <div>
       <h3>Leistungen</h3>
@@ -256,7 +265,7 @@ def page_home():
         <a class="btn btn-ghost" href="/leistungen/">Alle Leistungen {icon('arrow')}</a>
       </div>
       <ul class="trust">
-        <li>{stars()}<span>Kundenbewertungen bei Google</span></li>
+        <li>{stars()}<span>4,8 von 5 Sternen bei über 130 Google-Bewertungen</span></li>
         <li>{icon('clock')}<span>Reparatur spätestens am folgenden Werktag</span></li>
       </ul>
     </div>
@@ -267,7 +276,7 @@ def page_home():
       <a class="contact-line" href="tel:{S['mobile_tel']}">{icon('phone')}<span><small>Mobil</small>{S['mobile']}</span></a>
       <a class="contact-line" href="mailto:{S['email']}">{icon('mail')}<span><small>E-Mail</small>{S['email']}</span></a>
       <a class="contact-line" href="/kontakt/">{icon('pin')}<span><small>Werkstatt</small>{e(S['street'])}, {S['zip']} {S['city']}</span></a>
-      <p class="hero-card-note">Termine nach Vereinbarung – dringende Aufträge zuerst.</p>
+      <div class="hero-card-note">{icon('clock')}<div><strong>Öffnungszeiten</strong>{hours_html()}<small>Vor-Ort-Termine nach Vereinbarung – dringende Aufträge zuerst.</small></div></div>
     </aside>
   </div>
   <div class="wrap quick">{quick}</div>
@@ -387,7 +396,7 @@ def page_service(p):
   <div class="wrap">
     <div class="svc-grid">{lists}</div>
     <div class="text-grid">{texts}
-      <div class="text-block highlight"><h2>Vor Ort, Werkstatt oder Fernwartung</h2><p>Wir kommen zu Ihnen nach Hause oder ins Büro, Sie bringen Ihr Gerät in unsere Werkstatt in der {S['district']} ({e(S['street'])}) – oder wir helfen per Fernwartung. Termine nach Vereinbarung, dringende Aufträge zuerst.</p></div>
+      <div class="text-block highlight"><h2>Vor Ort, Werkstatt oder Fernwartung</h2><p>Wir kommen zu Ihnen nach Hause oder ins Büro, Sie bringen Ihr Gerät in unsere Werkstatt in der {S['district']} ({e(S['street'])}) – oder wir helfen per Fernwartung. In der List und der Oststadt ohne Anfahrtskosten. Termine nach Vereinbarung, dringende Aufträge zuerst.</p></div>
     </div>
     <p class="cta-line">{icon('arrow')} {e(p['cta'])} <a href="tel:{S['phone_tel']}">{S['phone']}</a></p>
   </div>
@@ -426,7 +435,7 @@ def page_leistungen():
     <div class="section-head"><h2>Leistungsübersicht</h2></div>
     <div class="svc-grid svc-grid-3">{groups}
       <div class="panel panel-note"><h2>Anfahrt &amp; Preise</h2>
-        <p>Anfahrt: außer List/Oststadt.</p>
+        <p><strong>Anfahrt:</strong> {e(ANFAHRT)}</p>
         <p>Alle Preise inkl. MwSt., exkl. Hardware/Software. Den Preis für Ersatzteile nennen wir Ihnen vorab.</p>
       </div>
     </div>
@@ -481,9 +490,17 @@ def page_ueber():
       <p>Mir ist wichtig, dass Kunden nachvollziehen können, was mit ihrer Technik passiert. Deshalb erhalten Sie:</p>
       {ul(['verständliche Erklärungen', 'transparente Empfehlungen', 'nachvollziehbare Lösungen', 'keine unnötigen Zusatzleistungen'])}
       <p class="quote">Ich suche immer die Lösung, die für den Kunden sinnvoll ist – nicht die teuerste.</p>
+      <h2>Rat &amp; Tat in der Zeitung</h2>
+      <figure class="press">
+        <a href="/assets/zeitungsartikel.jpg" target="_blank" rel="noopener"><img src="/assets/zeitungsartikel.jpg" width="1280" height="596" alt="Zeitungsartikel „Ich mache alles, außer Fenster putzen“ über {e(S['owner'])} und Rat &amp; Tat in der List" loading="lazy"></a>
+        <figcaption>„Ich mache alles, außer Fenster putzen“ – Zeitungsbericht über Rat &amp; Tat in der List. Zum Vergrößern antippen.</figcaption>
+      </figure>
     </div>
     <aside class="about-side">
-      <img class="logo-card" src="/assets/logo-original.jpg" width="800" height="300" alt="Logo Rat + Tat – schnell · kundig · nah" loading="lazy">
+      <figure class="person">
+        <img src="/assets/inhaber.jpg" width="772" height="446" alt="{e(S['owner'])} in seiner Werkstatt mit einer Grafikkarte" loading="lazy">
+        <figcaption><strong>{e(S['owner'])}</strong> – Inhaber von Rat &amp; Tat</figcaption>
+      </figure>
       <div class="panel">
         <h2>Warum Kunden mich beauftragen</h2>
         {ul(['Über 19 Jahre praktische IT-Erfahrung', 'Persönlicher Ansprechpartner', 'Vor-Ort-Service in Hannover und Umgebung', 'Unterstützung per Fernwartung möglich', 'Transparente Beratung und faire Preise', 'Hilfe für Privat- und Geschäftskunden'])}
@@ -527,7 +544,12 @@ def page_kontakt():
       <a class="contact-line" href="tel:{S['mobile_tel']}">{icon('phone')}<span><small>Mobil</small>{S['mobile']}</span></a>
       <a class="contact-line" href="mailto:{S['email']}">{icon('mail')}<span><small>E-Mail</small>{S['email']}</span></a>
       <div class="contact-line">{icon('pin')}<span><small>Werkstatt</small>{e(S['street'])}<br>{S['zip']} {S['city']} ({S['district']})</span></div>
-      <div class="contact-line">{icon('clock')}<span><small>Termine</small>nach Vereinbarung – dringende Aufträge zuerst</span></div>
+      <div class="contact-line contact-hours">{icon('clock')}<span><small>Öffnungszeiten</small>{hours_html()}</span></div>
+      <p class="small muted">Vor-Ort-Termine nach Vereinbarung – dringende Aufträge zuerst.</p>
+      <figure class="person">
+        <img src="/assets/inhaber.jpg" width="772" height="446" alt="{e(S['owner'])} in seiner Werkstatt mit einer Grafikkarte" loading="lazy">
+        <figcaption>Ihr Ansprechpartner: <strong>{e(S['owner'])}</strong></figcaption>
+      </figure>
     </div>
     <div class="map-card">
       <div class="map-art" aria-hidden="true">
@@ -537,6 +559,7 @@ def page_kontakt():
       <div class="map-body">
         <h2>Lageplan: So finden Sie uns</h2>
         <p>{e(S['street'])}, {S['zip']} {S['city']} – in der List.</p>
+        <p class="small">{e(ANFAHRT)}</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="{GOOGLE_MAPS}" target="_blank" rel="noopener">Route mit Google Maps</a>
           <a class="btn btn-ghost" href="{APPLE_MAPS}" target="_blank" rel="noopener">Apple Karten</a>
@@ -567,8 +590,6 @@ def page_impressum():
 <p><strong>RAT &amp; TAT EDV SERVICE Hannover</strong><br>Inhaber: {e(S['owner'])}<br>{e(S['street'])}<br>{S['zip']} {S['city']}<br>Deutschland</p>
 <h2>Kontakt</h2>
 <p>Telefon: +49 (0)511 3400266<br>Mobil: +49 (0)178 7142143<br>E-Mail: <a href="mailto:{S['email']}">{S['email']}</a></p>
-<h2>Wi-ID-Nr.</h2>
-<p>24/123/09269</p>
 <h2>Haftung für Inhalte</h2>
 <p>Die Inhalte dieser Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Alle Angebote sind freibleibend und unverbindlich. Wir behalten uns vor, Teile der Seiten oder das gesamte Angebot ohne gesonderte Ankündigung zu verändern, zu ergänzen oder zu löschen.</p>
 <h2>Haftung für Links</h2>
@@ -650,10 +671,10 @@ def main():
     today = date.today().isoformat()
     prio = {"/": "1.0", "/kontakt/": "0.8", "/leistungen/": "0.8"}
     urls = "".join(
-        f"<url><loc>{S['base_url']}{p}</loc><lastmod>{today}</lastmod><priority>{prio.get(p, '0.7' if 'hannover' in p else '0.5')}</priority></url>"
+        f"  <url>\n    <loc>{S['base_url']}{p}</loc>\n    <lastmod>{today}</lastmod>\n    <priority>{prio.get(p, '0.7' if 'hannover' in p else '0.5')}</priority>\n  </url>\n"
         for p in pages)
     open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(
-        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
     # Cloudflare Pages: Kopfzeilen und Weiterleitungen
     headers = """/*
   Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
@@ -663,6 +684,9 @@ def main():
 
 /assets/*
   Cache-Control: public, max-age=604800
+
+/sitemap.xml
+  ! Content-Security-Policy
 
 # Vorschau-Adressen nicht in Suchmaschinen
 https://:project.pages.dev/*
