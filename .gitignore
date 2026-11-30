@@ -1,0 +1,5 @@
+# Build-Ausgabe (wird von build.py erzeugt)
+site/
+__pycache__/
+# Rohdaten der alten Google-Site (heruntergeladene Seiten, Zeitungsausschnitt)
+_quelle/
