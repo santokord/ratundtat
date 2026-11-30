@@ -6,6 +6,8 @@ from content import (SITE, NAV, SERVICE_BLOCKS, PRICE_GROUPS, SERVICE_PAGES, PRO
                      HOURS, HOURS_LD, ANFAHRT)
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+# IndexNow (Bing, Yandex …): Schlüsseldatei liegt unter /<key>.txt
+INDEXNOW_KEY = "0e60aae4cd5cc976cfe633afac623641"
 OUT = os.path.join(ROOT, "site")
 e = html.escape
 S = SITE
@@ -636,6 +638,43 @@ def page_404():
     return layout("/404.html", "Seite nicht gefunden | Rat & Tat EDV Service", "Seite nicht gefunden.", body)
 
 
+# ---------------------------------------------------------------- llms.txt (Kurzinfo für KI-Assistenten)
+def llms_txt():
+    u = S["base_url"]
+    svc = "\n".join(f"- [{p['h1']}]({u}/{p['slug']}/): {p['lead']}" for p in SERVICE_PAGES)
+    hours = "; ".join(f"{d}: {t}" for d, t in HOURS)
+    faq = "\n".join(f"- **{q}** {a}" for q, a in FAQ)
+    return f"""# {S['name']}
+
+> IT-Service und Computer-Reparatur in Hannover-{S['district']}: Datenrettung, Display-Reparatur, PC- und Laptop-Reparatur, Virenentfernung, Windows-Installation, Drucker-, Glasfaser- und WLAN-Einrichtung. Für Privatkunden, Selbstständige und kleine Unternehmen – in der Werkstatt, vor Ort in Hannover und Umgebung oder per Fernwartung. Inhaber {S['owner']}, {S['years']} Erfahrung, 4,8 von 5 Sternen bei über 130 Google-Bewertungen.
+
+## Kontakt
+
+- Adresse: {ADDR} (Stadtteil {S['district']})
+- Telefon: {S['phone']} · Mobil: {S['mobile']}
+- E-Mail: {S['email']}
+- Öffnungszeiten: {hours}
+- Anfahrt: {ANFAHRT}
+- Website: {u}/
+
+## Leistungen
+
+{svc}
+- [Alle Leistungen]({u}/leistungen/)
+
+## Häufige Fragen
+
+{faq}
+
+## Weitere Seiten
+
+- [Kundenbewertungen]({u}/bewertungen/)
+- [Über mich]({u}/ueber-mich/)
+- [Kontakt & Anfahrt]({u}/kontakt/)
+- [Impressum]({u}/impressum/)
+"""
+
+
 # ---------------------------------------------------------------- Build
 def main():
     if os.path.isdir(OUT):
@@ -703,8 +742,13 @@ https://:project.pages.dev/*
 """
     open(os.path.join(OUT, "_headers"), "w", encoding="utf-8").write(headers)
     open(os.path.join(OUT, "_redirects"), "w", encoding="utf-8").write(redirects)
+    # Suchmaschinen und KI-Assistenten (ChatGPT, Claude, Perplexity, Gemini …) ausdrücklich erlauben
+    bots = ["*", "Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot",
+            "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot", "Applebot-Extended"]
     open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write(
-        f"User-agent: *\nAllow: /\n\nSitemap: {S['base_url']}/sitemap.xml\n")
+        "".join(f"User-agent: {u}\n" for u in bots) + f"Allow: /\n\nSitemap: {S['base_url']}/sitemap.xml\n")
+    open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8").write(llms_txt())
+    open(os.path.join(OUT, f"{INDEXNOW_KEY}.txt"), "w", encoding="utf-8").write(INDEXNOW_KEY)
     print(f"{len(pages) + 1} Seiten nach {OUT} geschrieben (CSS v={v})")
 
 

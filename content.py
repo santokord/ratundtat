@@ -255,6 +255,10 @@ FAQ = [
     ("Wie schnell ist ein Termin möglich?", "In vielen Fällen können wir kurzfristig helfen. Eine in Auftrag gegebene PC-Reparatur ist spätestens am folgenden Werktag abgeschlossen."),
     ("Kommen Sie auch vor Ort?", "Ja, wir bieten Vor-Ort-Service im gesamten Stadtgebiet Hannover und Umgebung."),
     ("Ist auch Fernwartung möglich?", "Ja. Viele Probleme lassen sich schnell und kostengünstig per Fernwartung lösen."),
+    ("Wo finde ich Rat & Tat in Hannover?", f"In der {SITE['street']}, {SITE['zip']} {SITE['city']}-{SITE['district']}. Geöffnet Mo–Fr 09:00–13:00 und 15:00–18:00 Uhr, Sa 10:00–13:30 Uhr. Telefon {SITE['phone']}."),
+    ("Welche Geräte reparieren Sie?", "PCs und Laptops aller Hersteller, außerdem Smartphones und Tablets, Drucker, Scanner und Router. Dazu kommen Einrichtung, Datensicherung und Datenrettung."),
+    ("Können Sie Daten von einer defekten Festplatte retten?", "Ja, wir retten Daten von Festplatten (HDD), SSDs, USB-Sticks, Speicherkarten, externen Festplatten und NAS-Systemen. Nach einer ersten Diagnose sagen wir Ihnen, wie die Erfolgsaussichten sind."),
+    ("In welchen Stadtteilen sind Sie im Einsatz?", "In ganz Hannover, zum Beispiel List, Oststadt, Linden, Bothfeld, Misburg und Vahrenwald, sowie in Laatzen, Garbsen und weiteren Orten der Region. Viele Probleme lösen wir auch per Fernwartung."),
     ("Kostet die Anfahrt extra?", ANFAHRT),
     ("Helfen Sie auch Unternehmen?", "Ja. Für Schulen, Praxen, Kanzleien und Büros übernehmen wir Beratung zu Hard- und Software, Anschaffung, Installation und laufende Betreuung."),
 ]
